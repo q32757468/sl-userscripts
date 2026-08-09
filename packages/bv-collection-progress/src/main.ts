@@ -1,6 +1,7 @@
 import { GM_getValue, GM_setValue } from "$";
 import { Progress } from "./types";
-import { time2Second, upsertBy, waiteElement } from "./utils";
+import { timeToSeconds, upsertBy } from "@sl-userscripts/utils";
+import { waitElement } from "@sl-userscripts/utils/dom";
 
 const maxCount = 500;
 const [, bvId] = location.pathname.split("/").filter(Boolean);
@@ -8,7 +9,7 @@ const progressList = GM_getValue<Progress[]>("progressList", []);
 const bvProgress = progressList.find((item) => item.bvId === bvId);
 
 const waiteTrueRender = async () => {
-  return waiteElement(".video-info-meta .copyright-icon path");
+  return waitElement(".video-info-meta .copyright-icon path");
 };
 
 /**
@@ -22,7 +23,7 @@ const isStandaloneCollection = () => {
 };
 
 const storeProgress = async () => {
-  const currentTimeEle = await waiteElement(".bpx-player-ctrl-time-current");
+  const currentTimeEle = await waitElement(".bpx-player-ctrl-time-current");
   let preCurrent = "";
 
   const observer = new MutationObserver(() => {
@@ -68,8 +69,8 @@ const showProgress = async () => {
 
 const quickJump = async () => {
   if (!bvProgress?.current) return;
-  const videoEle = (await waiteElement("video")) as HTMLVideoElement;
-  const collectionItem = (await waiteElement(
+  const videoEle = (await waitElement("video")) as HTMLVideoElement;
+  const collectionItem = (await waitElement(
     `.video-pod__list .video-pod__item:nth-child(${bvProgress?.top})`
   )) as HTMLDivElement;
   if (collectionItem.className.includes("active")) return;
@@ -77,7 +78,7 @@ const quickJump = async () => {
   await waiteTrueRender();
 
   collectionItem?.click();
-  videoEle.currentTime = time2Second(bvProgress.current);
+  videoEle.currentTime = timeToSeconds(bvProgress.current);
 };
 
 const main = async () => {

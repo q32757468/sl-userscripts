@@ -1,5 +1,5 @@
 {
-  "name": "bv-collection-progress",
+  "name": "@sl-userscripts/bv-collection-progress",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -8,6 +8,9 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sl-userscripts/utils": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.9.2",
