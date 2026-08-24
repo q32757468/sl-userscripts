@@ -5,8 +5,28 @@ const templateSelector =
   'select[name^="cbid.openclash."][name$=".template"]';
 const customTemplateInputSelector =
   'input[name^="cbid.openclash."][name$=".custom_template_url"]';
+const subscriptionConvertSelector =
+  'input[type="checkbox"][name^="cbid.openclash."][name$=".sub_convert"]';
 
 const initializedInputs = new WeakSet<HTMLInputElement>();
+let shouldSelectCustomTemplate = false;
+
+const selectCustomTemplate = () => {
+  if (!shouldSelectCustomTemplate) return;
+
+  const template = document.querySelector<HTMLSelectElement>(templateSelector);
+  if (!template?.querySelector('option[value="0"]')) return;
+
+  shouldSelectCustomTemplate = false;
+  if (template.value === "0") {
+    initializeCustomTemplateInput();
+    return;
+  }
+
+  template.value = "0";
+  template.dispatchEvent(new Event("input", { bubbles: true }));
+  template.dispatchEvent(new Event("change", { bubbles: true }));
+};
 
 const initializeCustomTemplateInput = () => {
   const template = document.querySelector<HTMLSelectElement>(templateSelector);
@@ -26,13 +46,28 @@ const initializeCustomTemplateInput = () => {
 };
 
 document.addEventListener("change", (event) => {
-  if (!(event.target instanceof HTMLSelectElement)) return;
-  if (!event.target.matches(templateSelector)) return;
+  if (event.target instanceof HTMLInputElement) {
+    if (!event.target.matches(subscriptionConvertSelector)) return;
 
-  initializeCustomTemplateInput();
+    shouldSelectCustomTemplate = event.target.checked;
+    selectCustomTemplate();
+    return;
+  }
+
+  if (
+    event.target instanceof HTMLSelectElement &&
+    event.target.matches(templateSelector)
+  ) {
+    initializeCustomTemplateInput();
+  }
 });
 
-const observer = new MutationObserver(initializeCustomTemplateInput);
+const handleMutations = () => {
+  selectCustomTemplate();
+  initializeCustomTemplateInput();
+};
+
+const observer = new MutationObserver(handleMutations);
 observer.observe(document.documentElement, { childList: true, subtree: true });
 
 initializeCustomTemplateInput();
