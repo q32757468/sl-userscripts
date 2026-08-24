@@ -7,8 +7,11 @@ export default defineConfig({
     monkey({
       entry: "src/main.ts",
       userscript: {
+        name: "Bilibili Collection Progress",
+        namespace: "sl-userscripts",
+        description:
+          "Save and restore playback progress for Bilibili video collections.",
         icon: "https://vitejs.dev/logo.svg",
-        namespace: "npm/vite-plugin-monkey",
         match: ["https://www.bilibili.com/video/*"],
       },
     }),
