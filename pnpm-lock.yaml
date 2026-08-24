@@ -24,6 +24,18 @@ importers:
         specifier: ^7.1.1
         version: 7.1.9(postcss@8.5.26)(vite@7.3.6)
 
+  packages/openclash-custom-template:
+    devDependencies:
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+      vite:
+        specifier: ^7.1.3
+        version: 7.3.6
+      vite-plugin-monkey:
+        specifier: ^7.1.1
+        version: 7.1.9(postcss@8.5.26)(vite@7.3.6)
+
   packages/utils:
     devDependencies:
       typescript:
