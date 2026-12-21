@@ -7,6 +7,8 @@
 // @match        https://www.bilibili.com/video/*
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @downloadURL  https://raw.githubusercontent.com/q32757468/sl-userscripts/main/bv-collection-progress/bv-collection-progress.user.js
+// @updateURL    https://raw.githubusercontent.com/q32757468/sl-userscripts/main/bv-collection-progress/bv-collection-progress.user.js
 // ==/UserScript==
 
 (function () {

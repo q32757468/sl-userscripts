@@ -5,6 +5,8 @@
 // @description  Fill the default URL when the OpenClash custom template field appears.
 // @match        http://*/cgi-bin/luci/admin/services/openclash/config-subscribe-edit/*
 // @match        https://*/cgi-bin/luci/admin/services/openclash/config-subscribe-edit/*
+// @downloadURL  https://raw.githubusercontent.com/q32757468/sl-userscripts/main/openclash-custom-template/openclash-custom-template.user.js
+// @updateURL    https://raw.githubusercontent.com/q32757468/sl-userscripts/main/openclash-custom-template/openclash-custom-template.user.js
 // ==/UserScript==
 
 (function () {
