@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Bilibili Collection Progress
 // @namespace    sl-userscripts
-// @version      0.0.0
+// @version      0.0.1
 // @description  Save and restore playback progress for Bilibili video collections.
 // @icon         https://vitejs.dev/logo.svg
 // @match        https://www.bilibili.com/video/*
